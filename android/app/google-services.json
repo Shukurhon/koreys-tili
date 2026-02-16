@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "728795681354",
+    "project_id": "koreystilli",
+    "storage_bucket": "koreystilli.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:728795681354:android:61b05cc2f277e208920cb3",
+        "android_client_info": {
+          "package_name": "com.uzbek.koreystili"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA3Aa8MWTO1cNrxf0ZXGRVNwfcampYCbeE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

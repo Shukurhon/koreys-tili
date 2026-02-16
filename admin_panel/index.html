@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Koreys Tili - Admin Panel</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ========== LOGIN SCREEN ========== -->
+  <div id="login-screen" class="screen active">
+    <div class="login-card">
+      <div class="logo-circle">한</div>
+      <h1 class="login-title">Koreys Tili</h1>
+      <p class="login-subtitle">Admin Panel</p>
+      <button id="google-login-btn" class="btn btn-google">
+        <span class="material-icons">account_circle</span>
+        Google orqali kirish
+      </button>
+      <p class="login-note">Faqat adminlar kirishi mumkin</p>
+    </div>
+  </div>
+
+  <!-- ========== MAIN SCREEN ========== -->
+  <div id="main-screen" class="screen">
+    <!-- Sidebar -->
+    <nav class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">한</div>
+        <h2>Admin Panel</h2>
+        <p id="admin-name">Admin</p>
+      </div>
+      <ul class="nav-links">
+        <li class="active" data-page="dashboard">
+          <span class="material-icons">dashboard</span> Dashboard
+        </li>
+        <li data-page="users">
+          <span class="material-icons">people</span> Foydalanuvchilar
+        </li>
+        <li data-page="leaderboard">
+          <span class="material-icons">emoji_events</span> Reyting
+        </li>
+        <li data-page="lessons">
+          <span class="material-icons">menu_book</span> Darslar
+        </li>
+        <li data-page="notifications">
+          <span class="material-icons">notifications</span> Bildirishnomalar
+        </li>
+        <li data-page="settings">
+          <span class="material-icons">settings</span> Sozlamalar
+        </li>
+      </ul>
+      <button id="logout-btn" class="btn btn-logout">
+        <span class="material-icons">logout</span> Chiqish
+      </button>
+    </nav>
+
+    <!-- Content -->
+    <main class="content">
+
+      <!-- ===== Dashboard ===== -->
+      <div id="page-dashboard" class="page active">
+        <div class="page-header">
+          <h2>Dashboard</h2>
+          <button class="btn btn-sm btn-primary" onclick="loadDashboard()">
+            <span class="material-icons">refresh</span> Yangilash
+          </button>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon blue"><span class="material-icons">people</span></div>
+            <div class="stat-info">
+              <div class="stat-value" id="total-users">0</div>
+              <div class="stat-label">Jami foydalanuvchilar</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon green"><span class="material-icons">today</span></div>
+            <div class="stat-info">
+              <div class="stat-value" id="active-today">0</div>
+              <div class="stat-label">Bugun faol</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon gold"><span class="material-icons">star</span></div>
+            <div class="stat-info">
+              <div class="stat-value" id="avg-xp">0</div>
+              <div class="stat-label">O'rtacha XP</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== Users ===== -->
+      <div id="page-users" class="page">
+        <div class="page-header">
+          <h2>Foydalanuvchilar</h2>
+          <div class="search-box">
+            <span class="material-icons">search</span>
+            <input type="text" id="user-search" placeholder="Email bo'yicha qidirish...">
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Foydalanuvchi</th>
+                <th>Email</th>
+                <th>XP</th>
+                <th>Daraja</th>
+                <th>Yuraklar</th>
+                <th>Streak</th>
+                <th>Holat</th>
+                <th>Amallar</th>
+              </tr>
+            </thead>
+            <tbody id="users-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ===== Leaderboard ===== -->
+      <div id="page-leaderboard" class="page">
+        <div class="page-header">
+          <h2>Reyting (Top 50)</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Foydalanuvchi</th>
+                <th>XP</th>
+                <th>Daraja</th>
+                <th>Darslar</th>
+                <th>Streak</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ===== Lessons ===== -->
+      <div id="page-lessons" class="page">
+        <div class="page-header">
+          <h2>Darslar</h2>
+          <button class="btn btn-primary" id="add-lesson-btn">
+            <span class="material-icons">add</span> Yangi dars
+          </button>
+        </div>
+        <p style="color:#757575;margin-bottom:16px">Ilovaga yangi darslar qo'shing. Darslar "Chop etilgan" holda ilovada ko'rinadi.</p>
+        <div id="lessons-list"></div>
+      </div>
+
+      <!-- ===== Notifications ===== -->
+      <div id="page-notifications" class="page">
+        <div class="page-header">
+          <h2>Bildirishnoma yuborish</h2>
+        </div>
+        <div class="notif-form-card">
+          <div class="form-group">
+            <label>Mavzu (Topic)</label>
+            <select id="notif-topic" class="form-input">
+              <option value="all_users">Barcha foydalanuvchilar</option>
+              <option value="updates">Yangilanishlar</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Tur</label>
+            <select id="notif-type" class="form-input">
+              <option value="message">Oddiy xabar</option>
+              <option value="app_update">Ilova yangilanishi</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Sarlavha</label>
+            <input type="text" id="notif-title" class="form-input" placeholder="Masalan: Yangi darslar qo'shildi!">
+          </div>
+          <div class="form-group">
+            <label>Matn</label>
+            <textarea id="notif-body" class="form-input" rows="3" placeholder="Bildirishnoma matni..."></textarea>
+          </div>
+          <div class="form-group" id="store-url-group" style="display:none">
+            <label>Play Store URL</label>
+            <input type="text" id="notif-store-url" class="form-input" placeholder="https://play.google.com/store/apps/details?id=com.uzbek.koreystili">
+          </div>
+          <button id="send-notif-btn" class="btn btn-primary btn-full">
+            <span class="material-icons">send</span> Yuborish
+          </button>
+        </div>
+
+        <div style="margin-top:24px">
+          <h3 style="margin-bottom:16px">Yuborilgan bildirishnomalar</h3>
+          <div id="notif-history"></div>
+        </div>
+      </div>
+
+      <!-- ===== Settings ===== -->
+      <div id="page-settings" class="page">
+        <div class="page-header">
+          <h2>Sozlamalar</h2>
+        </div>
+
+        <div class="notif-form-card">
+          <h3 style="margin-bottom:16px;display:flex;align-items:center;gap:8px">
+            <span class="material-icons" style="color:#0088CC">send</span>
+            Kanal havolalari
+          </h3>
+          <p style="color:#757575;margin-bottom:16px">3-darsdan keyin foydalanuvchilar shu kanallarga obuna bo'lishi kerak. Bo'sh qoldirsangiz obuna gate o'chiriladi.</p>
+          <div class="form-group">
+            <label>Telegram kanal havolasi</label>
+            <input type="text" id="settings-telegram" class="form-input" placeholder="https://t.me/your_channel">
+          </div>
+          <div class="form-group">
+            <label>YouTube kanal havolasi</label>
+            <input type="text" id="settings-youtube" class="form-input" placeholder="https://youtube.com/@your_channel">
+          </div>
+          <button id="save-settings-btn" class="btn btn-primary btn-full">
+            <span class="material-icons">save</span> Saqlash
+          </button>
+        </div>
+
+        <div class="notif-form-card" style="margin-top:24px">
+          <h3 style="margin-bottom:16px;display:flex;align-items:center;gap:8px">
+            <span class="material-icons" style="color:#FFB300">star</span>
+            Play Store havola
+          </h3>
+          <p style="color:#757575;margin-bottom:16px">1-darsdan keyin foydalanuvchilarga baho berish uchun ko'rsatiladigan havola.</p>
+          <div class="form-group">
+            <label>Play Store URL</label>
+            <input type="text" id="settings-playstore" class="form-input" placeholder="https://play.google.com/store/apps/details?id=com.uzbek.koreystili">
+          </div>
+          <button id="save-playstore-btn" class="btn btn-primary btn-full">
+            <span class="material-icons">save</span> Saqlash
+          </button>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ========== EDIT MODAL ========== -->
+  <div id="edit-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Foydalanuvchini tahrirlash</h3>
+        <button class="modal-close" id="cancel-edit-btn">
+          <span class="material-icons">close</span>
+        </button>
+      </div>
+      <input type="hidden" id="edit-uid">
+      <div class="modal-body">
+        <div class="form-group">
+          <label>XP</label>
+          <input type="number" id="edit-xp" class="form-input">
+        </div>
+        <div class="form-group">
+          <label>Yuraklar</label>
+          <input type="number" id="edit-hearts" class="form-input" min="0" max="5">
+        </div>
+        <div class="form-group">
+          <label>Streak (kun)</label>
+          <input type="number" id="edit-streak" class="form-input" min="0">
+        </div>
+        <div class="form-group">
+          <label>Rol</label>
+          <select id="edit-role" class="form-input">
+            <option value="user">Foydalanuvchi</option>
+            <option value="admin">Admin</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="save-edit-btn" class="btn btn-primary">Saqlash</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== UNLOCK MODAL ========== -->
+  <div id="unlock-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Darslarni ochish</h3>
+        <button class="modal-close" id="cancel-unlock-btn">
+          <span class="material-icons">close</span>
+        </button>
+      </div>
+      <input type="hidden" id="unlock-uid">
+      <div class="modal-body">
+        <p style="margin-bottom:16px;color:#757575">Foydalanuvchi uchun darslarni ochish. Tanlangan darsgacha barcha darslar ochiladi.</p>
+        <div class="form-group">
+          <label>Qaysi darsgacha ochish</label>
+          <select id="unlock-upto" class="form-input">
+            <option value="0">Hech qaysi (reset)</option>
+            <option value="5">5-darsgacha</option>
+            <option value="10">10-darsgacha</option>
+            <option value="15">15-darsgacha</option>
+            <option value="20">20-darsgacha</option>
+            <option value="25">25-darsgacha</option>
+            <option value="30">30-darsgacha</option>
+            <option value="40">40-darsgacha</option>
+            <option value="50">50-darsgacha</option>
+            <option value="100">Hammasini ochish</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Yoki aniq dars raqamini kiriting</label>
+          <input type="number" id="unlock-custom" class="form-input" min="0" max="100" placeholder="Masalan: 12">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="save-unlock-btn" class="btn btn-primary">Saqlash</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== LESSON MODAL ========== -->
+  <div id="lesson-modal" class="modal">
+    <div class="modal-content" style="min-width:700px;max-height:90vh;overflow-y:auto">
+      <div class="modal-header">
+        <h3 id="lesson-modal-title">Yangi dars</h3>
+        <button class="modal-close" id="cancel-lesson-btn">
+          <span class="material-icons">close</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="lesson-edit-id">
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+          <div class="form-group">
+            <label>Dars raqami (ID)</label>
+            <input type="number" id="lesson-id" class="form-input" min="1" max="100" placeholder="31">
+          </div>
+          <div class="form-group">
+            <label>Sarlavha</label>
+            <input type="text" id="lesson-title" class="form-input" placeholder="Masalan: Sport">
+          </div>
+          <div class="form-group">
+            <label>Qisqa tavsif</label>
+            <input type="text" id="lesson-subtitle" class="form-input" placeholder="Masalan: Sport so'zlari">
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="form-group">
+            <label>Ikonka</label>
+            <select id="lesson-icon" class="form-input">
+              <option value="school">school</option>
+              <option value="volume_up">volume_up</option>
+              <option value="text_fields">text_fields</option>
+              <option value="waving_hand">waving_hand</option>
+              <option value="pin">pin</option>
+              <option value="family_restroom">family_restroom</option>
+              <option value="restaurant">restaurant</option>
+              <option value="pets">pets</option>
+              <option value="directions_bus">directions_bus</option>
+              <option value="work">work</option>
+              <option value="shopping_cart">shopping_cart</option>
+              <option value="wb_sunny">wb_sunny</option>
+              <option value="schedule">schedule</option>
+              <option value="place">place</option>
+              <option value="flight">flight</option>
+              <option value="chat">chat</option>
+              <option value="spa">spa</option>
+              <option value="local_hospital">local_hospital</option>
+              <option value="sports_esports">sports_esports</option>
+              <option value="music_note">music_note</option>
+              <option value="color_lens">color_lens</option>
+              <option value="home">home</option>
+              <option value="star">star</option>
+              <option value="emoji_emotions">emoji_emotions</option>
+              <option value="translate">translate</option>
+              <option value="book">book</option>
+              <option value="abc">abc</option>
+              <option value="fitness_center">fitness_center</option>
+              <option value="local_florist">local_florist</option>
+              <option value="cake">cake</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Holat</label>
+            <select id="lesson-published" class="form-input">
+              <option value="true">Chop etilgan (ilovada ko'rinadi)</option>
+              <option value="false">Qoralama (ilovada ko'rinmaydi)</option>
+            </select>
+          </div>
+        </div>
+
+        <hr style="margin:16px 0;border:none;border-top:1px solid #e0e0e0">
+        <h4 style="margin-bottom:12px">O'rgatish kartalari</h4>
+        <div id="teaching-cards-container"></div>
+        <button type="button" class="btn btn-sm" style="background:#E3F2FD;color:#0047A0" id="add-card-btn">
+          <span class="material-icons" style="font-size:16px">add</span> Karta qo'shish
+        </button>
+
+        <hr style="margin:16px 0;border:none;border-top:1px solid #e0e0e0">
+        <h4 style="margin-bottom:12px">Mashqlar</h4>
+        <div id="exercises-container"></div>
+        <button type="button" class="btn btn-sm" style="background:#E8F5E9;color:#2E7D32" id="add-exercise-btn">
+          <span class="material-icons" style="font-size:16px">add</span> Mashq qo'shish
+        </button>
+      </div>
+      <div class="modal-footer">
+        <button id="save-lesson-btn" class="btn btn-primary">Saqlash</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== TOAST ========== -->
+  <div id="toast" class="toast"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
