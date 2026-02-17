@@ -12,7 +12,20 @@
           "package_name": "com.uzbek.koreystili"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "728795681354-13jr3f5gbchkr4fcvcpgf2rcmuqnqij6.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.uzbek.koreystili",
+            "certificate_hash": "cc4bfd6e7370815dd33dcb87945ed575bfd342b0"
+          }
+        },
+        {
+          "client_id": "728795681354-elo7pb3asqgqbng5l7e0hrvala2u07ug.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyA3Aa8MWTO1cNrxf0ZXGRVNwfcampYCbeE"
@@ -20,7 +33,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "728795681354-elo7pb3asqgqbng5l7e0hrvala2u07ug.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }
